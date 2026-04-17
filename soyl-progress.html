@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOYL AI — Progress</title>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@300;400;600;700;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #030709;
+    --white: #F8FCFD;
+    --mint: #AFDCCC;
+    --sage: #536457;
+    --mint-dim: rgba(175, 220, 204, 0.12);
+    --mint-glow: rgba(175, 220, 204, 0.25);
+    --card-bg: rgba(175, 220, 204, 0.06);
+    --border: rgba(175, 220, 204, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Gothic A1', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Ambient background ── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -40%; left: -20%;
+    width: 80vw; height: 80vw;
+    background: radial-gradient(circle, rgba(175,220,204,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%; right: -10%;
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle, rgba(83,100,87,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 60px 0 20px;
+    text-align: center;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 60px; height: 1px;
+    background: var(--mint);
+    opacity: 0.4;
+  }
+  .brand-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .brand-tagline {
+    font-family: 'Gothic A1', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--mint);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .page-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 6vw, 48px);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--white);
+  }
+  .page-title span {
+    color: var(--mint);
+  }
+  .page-subtitle {
+    font-weight: 300;
+    font-size: 15px;
+    color: var(--sage);
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── Nav tabs ── */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    margin: 40px 0 36px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-tab {
+    padding: 12px 20px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--sage);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    user-select: none;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .nav-tab:hover { color: var(--mint); }
+  .nav-tab.active {
+    color: var(--mint);
+    border-bottom-color: var(--mint);
+  }
+
+  /* ── Timeline ── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--mint) 0%, transparent 100%);
+    opacity: 0.2;
+  }
+
+  /* ── Post card ── */
+  .post {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 32px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .post::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 22px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 12px var(--mint-glow);
+  }
+  .post-date {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 10px;
+  }
+  .post-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.35s;
+    cursor: default;
+  }
+  .post-card:hover {
+    border-color: rgba(175,220,204,0.3);
+    background: rgba(175,220,204,0.08);
+    transform: translateY(-2px);
+  }
+  .post-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .post-body {
+    font-weight: 300;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: rgba(248,252,253,0.72);
+  }
+  .post-body p { margin-bottom: 12px; }
+  .post-body p:last-child { margin-bottom: 0; }
+  .post-tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 16px;
+    background: var(--mint-dim);
+    color: var(--mint);
+    border: 1px solid rgba(175,220,204,0.15);
+  }
+
+  /* ── Empty state ── */
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--sage);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* ── Admin Panel ── */
+  .admin-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3,7,9,0.92);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    overflow-y: auto;
+  }
+  .admin-overlay.open { display: flex; justify-content: center; align-items: flex-start; }
+  .admin-panel {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px 20px;
+    background: rgba(175,220,204,0.04);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+  }
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+  .admin-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+  }
+  .admin-close {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--white);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .admin-close:hover { background: var(--mint-dim); border-color: var(--mint); }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 8px;
+  }
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(3,7,9,0.6);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'Gothic A1', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--mint);
+  }
+  .form-textarea {
+    min-height: 160px;
+    resize: vertical;
+    line-height: 1.7;
+  }
+  .form-select option { background: var(--black); }
+  .form-hint {
+    font-size: 11px;
+    color: var(--sage);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+  .btn-publish {
+    width: 100%;
+    padding: 16px;
+    background: var(--mint);
+    color: var(--black);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 8px;
+  }
+  .btn-publish:hover { background: var(--white); transform: translateY(-1px); }
+
+  /* ── Admin trigger ── */
+  .admin-trigger {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--black);
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(175,220,204,0.3);
+    transition: all 0.3s;
+    z-index: 50;
+    display: none;
+  }
+  .admin-trigger.visible { display: flex; align-items: center; justify-content: center; }
+  .admin-trigger:hover { transform: scale(1.1); box-shadow: 0 6px 32px rgba(175,220,204,0.45); }
+
+  /* ── Password gate ── */
+  .pw-gate {
+    position: fixed;
+    inset: 0;
+    background: rgba(3,7,9,0.95);
+    backdrop-filter: blur(20px);
+    z-index: 200;
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+  .pw-gate.open { display: flex; }
+  .pw-box {
+    text-align: center;
+    max-width: 340px;
+    width: 100%;
+    padding: 0 20px;
+  }
+  .pw-box label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage);
+    display: block;
+    margin-bottom: 12px;
+  }
+  .pw-box input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(3,7,9,0.8);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'Gothic A1', sans-serif;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+    letter-spacing: 4px;
+  }
+  .pw-box input:focus { border-color: var(--mint); }
+  .pw-error {
+    color: #e85d5d;
+    font-size: 12px;
+    margin-top: 10px;
+    display: none;
+  }
+  .pw-cancel {
+    margin-top: 16px;
+    background: none;
+    border: none;
+    color: var(--sage);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Gothic A1', sans-serif;
+  }
+  .pw-cancel:hover { color: var(--white); }
+
+  /* ── Manage posts list ── */
+  .manage-list { margin-top: 20px; }
+  .manage-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: rgba(3,7,9,0.4);
+  }
+  .manage-item-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--white);
+    flex: 1;
+    margin-right: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .manage-item-date {
+    font-size: 11px;
+    color: var(--sage);
+    margin-right: 12px;
+    white-space: nowrap;
+  }
+  .manage-delete {
+    background: none;
+    border: 1px solid rgba(232,93,93,0.3);
+    color: #e85d5d;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .manage-delete:hover { background: rgba(232,93,93,0.15); }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 60px 0 40px;
+    font-size: 11px;
+    color: var(--sage);
+    letter-spacing: 1px;
+    font-weight: 300;
+  }
+  .footer a {
+    color: var(--mint);
+    text-decoration: none;
+  }
+
+  /* ── Animation ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .post:nth-child(1) { animation-delay: 0.05s; }
+  .post:nth-child(2) { animation-delay: 0.12s; }
+  .post:nth-child(3) { animation-delay: 0.19s; }
+  .post:nth-child(4) { animation-delay: 0.26s; }
+  .post:nth-child(5) { animation-delay: 0.33s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .header { padding-top: 40px; }
+    .nav-tab { padding: 10px 14px; font-size: 11px; }
+    .post-card { padding: 20px; }
+    .admin-panel { padding: 24px; margin: 20px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand-name">SOYL AI</div>
+    <div class="brand-tagline">Story Of Your Life</div>
+    <h1 class="page-title">Building in <span>Public</span></h1>
+    <p class="page-subtitle">Follow our journey as we build the future of personal AI. Every milestone, every breakthrough — shared transparently.</p>
+  </header>
+
+  <!-- Nav -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="all">All Updates</button>
+    <button class="nav-tab" data-tab="manage" id="manageTab" style="display:none;">Manage Posts</button>
+  </nav>
+
+  <!-- Public timeline -->
+  <section class="timeline" id="timeline"></section>
+
+  <!-- Manage list (admin only) -->
+  <section id="manageSection" style="display:none;"></section>
+
+  <!-- Empty state -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    No updates yet. The journey begins soon.
+  </div>
+
+  <footer class="footer">
+    &copy; 2025 SOYL AI Private Limited &middot; <a href="#">soylai.com</a>
+  </footer>
+</div>
+
+<!-- Admin FAB -->
+<button class="admin-trigger" id="adminFab" onclick="openAdminGate()">+</button>
+
+<!-- Password gate -->
+<div class="pw-gate" id="pwGate">
+  <div class="pw-box">
+    <label>Admin Access</label>
+    <input type="password" id="pwInput" placeholder="••••••" autofocus>
+    <div class="pw-error" id="pwError">Wrong password. Try again.</div>
+    <button class="pw-cancel" onclick="closePwGate()">Cancel</button>
+  </div>
+</div>
+
+<!-- Admin overlay -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h2 class="admin-title">New Update</h2>
+      <button class="admin-close" onclick="closeAdmin()">&times;</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Title</label>
+      <input class="form-input" id="postTitle" placeholder="e.g., Shipped our first hotel integration">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Content</label>
+      <textarea class="form-textarea" id="postBody" placeholder="Write your update here. You can use multiple paragraphs..."></textarea>
+      <div class="form-hint">Each blank line starts a new paragraph</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tag (optional)</label>
+      <select class="form-select" id="postTag">
+        <option value="">No tag</option>
+        <option value="milestone">Milestone</option>
+        <option value="shipped">Shipped</option>
+        <option value="update">Update</option>
+        <option value="announcement">Announcement</option>
+        <option value="hiring">Hiring</option>
+      </select>
+    </div>
+
+    <button class="btn-publish" onclick="publishPost()">Publish Update</button>
+  </div>
+</div>
+
+<script>
+  // ── State ──
+  const ADMIN_PASSWORD = 'soyl2025';  // Change this!
+  let isAdmin = false;
+  let posts = [];
+
+  // ── Storage ──
+  function loadPosts() {
+    try {
+      const saved = localStorage.getItem('soyl_posts');
+      posts = saved ? JSON.parse(saved) : getSamplePosts();
+      if (!saved) savePosts();
+    } catch(e) { posts = getSamplePosts(); }
+  }
+  function savePosts() {
+    localStorage.setItem('soyl_posts', JSON.stringify(posts));
+  }
+
+  function getSamplePosts() {
+    return [
+      {
+        id: 'sample3',
+        title: 'SOYL AI is officially incorporated',
+        body: 'SOYL AI Private Limited is now a registered company. We\'ve been building in stealth for the past few months and it\'s time to start sharing our journey publicly.\n\nOur mission is simple — build AI that understands the story of your life. More details coming soon.',
+        tag: 'announcement',
+        date: '2025-01-15T10:00:00Z'
+      },
+      {
+        id: 'sample2',
+        title: 'Butler AI MVP built in 8 weeks',
+        body: 'Our first product — Butler AI — has a working MVP. It\'s a voice AI concierge for hotels that works over WhatsApp, phone calls, and in-room devices.\n\nGuests can ask for room service, get local recommendations, or request amenities in natural language. The system integrates directly with the hotel\'s property management system in real-time.\n\nWe built this in two months flat with a two-person team.',
+        tag: 'shipped',
+        date: '2025-03-20T10:00:00Z'
+      },
+      {
+        id: 'sample1',
+        title: 'First hotel partner signs LOI',
+        body: 'A boutique hotel in Bangalore has signed a letter of intent to pilot Butler AI. This is our first paying customer commitment.\n\nThe pilot will cover 40 rooms and run for 3 months. We\'ll be measuring guest satisfaction scores, staff time saved, and upsell revenue generated through AI recommendations.',
+        tag: 'milestone',
+        date: '2025-04-10T10:00:00Z'
+      }
+    ];
+  }
+
+  // ── Render ──
+  function render() {
+    const timeline = document.getElementById('timeline');
+    const emptyState = document.getElementById('emptyState');
+    const manageSection = document.getElementById('manageSection');
+
+    // Sort newest first
+    const sorted = [...posts].sort((a,b) => new Date(b.date) - new Date(a.date));
+
+    if (sorted.length === 0) {
+      timeline.innerHTML = '';
+      emptyState.style.display = 'block';
+    } else {
+      emptyState.style.display = 'none';
+      timeline.innerHTML = sorted.map(post => `
+        <article class="post">
+          <div class="post-date">${formatDate(post.date)}</div>
+          <div class="post-card">
+            <h3 class="post-title">${escHtml(post.title)}</h3>
+            <div class="post-body">
+              ${post.body.split('\n').filter(l=>l.trim()).map(p => `<p>${escHtml(p)}</p>`).join('')}
+            </div>
+            ${post.tag ? `<span class="post-tag">${escHtml(post.tag)}</span>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Manage list
+    if (isAdmin) {
+      manageSection.innerHTML = `
+        <div class="manage-list">
+          ${sorted.length === 0 ? '<div class="empty-state">No posts to manage.</div>' : ''}
+          ${sorted.map(post => `
+            <div class="manage-item">
+              <span class="manage-item-title">${escHtml(post.title)}</span>
+              <span class="manage-item-date">${formatDate(post.date)}</span>
+              <button class="manage-delete" onclick="deletePost('${post.id}')">Delete</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+  }
+
+  function formatDate(dateStr) {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
+  }
+
+  function escHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // ── Admin auth ──
+  function openAdminGate() {
+    if (isAdmin) {
+      openAdmin();
+      return;
+    }
+    document.getElementById('pwGate').classList.add('open');
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwError').style.display = 'none';
+    setTimeout(() => document.getElementById('pwInput').focus(), 100);
+  }
+
+  function closePwGate() {
+    document.getElementById('pwGate').classList.remove('open');
+  }
+
+  document.getElementById('pwInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      if (this.value === ADMIN_PASSWORD) {
+        isAdmin = true;
+        closePwGate();
+        openAdmin();
+        document.getElementById('manageTab').style.display = 'block';
+      } else {
+        document.getElementById('pwError').style.display = 'block';
+        this.value = '';
+      }
+    }
+  });
+
+  // ── Admin panel ──
+  function openAdmin() {
+    document.getElementById('adminOverlay').classList.add('open');
+    document.getElementById('postTitle').value = '';
+    document.getElementById('postBody').value = '';
+    document.getElementById('postTag').value = '';
+  }
+
+  function closeAdmin() {
+    document.getElementById('adminOverlay').classList.remove('open');
+  }
+
+  function publishPost() {
+    const title = document.getElementById('postTitle').value.trim();
+    const body = document.getElementById('postBody').value.trim();
+    const tag = document.getElementById('postTag').value;
+
+    if (!title || !body) {
+      alert('Please fill in both the title and content.');
+      return;
+    }
+
+    posts.push({
+      id: 'post_' + Date.now(),
+      title,
+      body,
+      tag: tag || '',
+      date: new Date().toISOString()
+    });
+
+    savePosts();
+    render();
+    closeAdmin();
+  }
+
+  function deletePost(id) {
+    if (!confirm('Delete this post? This cannot be undone.')) return;
+    posts = posts.filter(p => p.id !== id);
+    savePosts();
+    render();
+  }
+
+  // ── Tab switching ──
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      const which = this.dataset.tab;
+      document.getElementById('timeline').style.display = which === 'all' ? 'block' : 'none';
+      document.getElementById('manageSection').style.display = which === 'manage' ? 'block' : 'none';
+      if (which === 'all') document.getElementById('emptyState').style.display = posts.length === 0 ? 'block' : 'none';
+      else document.getElementById('emptyState').style.display = 'none';
+    });
+  });
+
+  // ── Show admin FAB after triple-click on footer ──
+  let fabClicks = 0;
+  let fabTimer;
+  document.querySelector('.footer').addEventListener('click', () => {
+    fabClicks++;
+    clearTimeout(fabTimer);
+    if (fabClicks >= 3) {
+      document.getElementById('adminFab').classList.add('visible');
+      fabClicks = 0;
+    }
+    fabTimer = setTimeout(() => fabClicks = 0, 800);
+  });
+
+  // If already admin (same session), keep FAB visible
+  // ── Keyboard shortcut: Ctrl+Shift+A ──
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+      document.getElementById('adminFab').classList.add('visible');
+    }
+  });
+
+  // ── Init ──
+  loadPosts();
+  render();
+</script>
+
+</body>
+</html>
